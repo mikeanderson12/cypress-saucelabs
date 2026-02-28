@@ -1,0 +1,25 @@
+{
+  "name": "cypress-saucelabs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikeanderson12/cypress-saucelabs.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mikeanderson12/cypress-saucelabs/issues"
+  },
+  "homepage": "https://github.com/mikeanderson12/cypress-saucelabs#readme",
+  "devDependencies": {
+    "cypress": "^14.5.1",
+    "cypress-plugin-tab": "^1.0.5"
+  }
+}

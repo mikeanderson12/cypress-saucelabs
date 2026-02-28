@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cypress SauceLabs Showcase</title>
+    <link rel="icon" type="image/svg+xml" href="assets/cypress-logo.svg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #1B1E2E;
+            color: #E1E4E8;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            padding: 3.5rem 0 2.5rem;
+            border-bottom: 1px solid #2D3748;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        h1 img {
+            height: 3rem;
+            width: auto;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #A0AEC0;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        #visual-evidence .subtitle,
+        #demo-video .subtitle {
+            margin-top: -1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #69D3A7;
+            color: #1B1E2E;
+        }
+
+        .btn-primary:hover {
+            background: #04C38D;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #69D3A7;
+            border: 2px solid #69D3A7;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(105, 211, 167, 0.1);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 3rem 0;
+            border-bottom: 1px solid #2D3748;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #FFFFFF;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #69D3A7;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: #252A3A;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #69D3A7;
+        }
+
+        .feature-card h3 {
+            margin-top: 0;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #69D3A7;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #0D1117;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #2D3748;
+            margin: 1.5rem 0;
+        }
+
+        code {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            color: #E1E4E8;
+        }
+
+        .architecture-block {
+            margin: 2rem 0;
+        }
+
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .screenshot-item {
+            background: #252A3A;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #2D3748;
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .screenshot-item img:hover {
+            transform: scale(1.02);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            cursor: pointer;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 8px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .modal-close:hover,
+        .modal-close:focus {
+            color: #69D3A7;
+            cursor: pointer;
+        }
+
+        .screenshot-caption {
+            margin-top: 1rem;
+            color: #A0AEC0;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .video-container {
+            margin: 2rem 0;
+            background: #252A3A;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #2D3748;
+        }
+
+        .video-placeholder {
+            background: #0D1117;
+            padding: 4rem 2rem;
+            border-radius: 8px;
+            color: #A0AEC0;
+            font-style: italic;
+        }
+
+        video {
+            width: 100%;
+            max-width: 1100px;
+            border-radius: 8px;
+        }
+
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: #718096;
+            font-size: 0.9rem;
+            border-top: 1px solid #2D3748;
+        }
+
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .screenshots {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <img src="assets/cypress-logo.svg" alt="Cypress Logo">
+                Cypress Test Automation Showcase
+            </h1>
+            <p class="subtitle">
+                A comprehensive end-to-end automation framework featuring functional testing, custom commands, 
+                and user journey validation for the SauceDemo e-commerce platform. The suite includes 8 test 
+                suites with 90+ Cypress command demonstrations, custom helper functions, and fixture-based test data.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://github.com/mikeanderson12/cypress-saucelabs" class="btn btn-primary" target="_blank">View Repository</a>
+            </div>
+        </header>
+
+        <section id="what-this-demonstrates">
+            <h2>What This Project Demonstrates</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Framework Design</h3>
+                    <ul>
+                        <li>Custom Cypress commands for reusable test logic</li>
+                        <li>Data-test attribute selectors for stable element targeting</li>
+                        <li>Fixture-based test data management</li>
+                        <li>API intercept patterns for network mocking</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Quality Coverage</h3>
+                    <ul>
+                        <li>Feature testing (login, cart, checkout, inventory, menu)</li>
+                        <li>End-to-end user journey validation</li>
+                        <li>Comprehensive command examples (90+ Cypress commands)</li>
+                        <li>Custom command demonstrations</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Test Organization</h3>
+                    <ul>
+                        <li>Modular test suites organized by feature</li>
+                        <li>Reusable custom commands in support files</li>
+                        <li>Centralized configuration management</li>
+                        <li>Fixture-based test data separation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture">
+            <h2>Architecture Snapshot</h2>
+            <div class="architecture-block">
+                <pre><code>cypress-saucelabs/
+├── cypress/
+│   ├── e2e/              # Test suites
+│   │   ├── login.cy.js           # Login functionality tests
+│   │   ├── cart.cy.js            # Shopping cart tests
+│   │   ├── checkout.cy.js        # Checkout process tests
+│   │   ├── inventory.cy.js       # Product inventory tests
+│   │   ├── menu.cy.js            # Navigation menu tests
+│   │   ├── user_journeys.cy.js   # End-to-end user flows
+│   │   ├── commands_examples.cy.js  # 90+ Cypress command demos
+│   │   └── sauce_random.cy.js    # Additional test scenarios
+│   ├── fixtures/         # Test data (examples.json, output.txt)
+│   ├── support/          # Custom commands and configuration
+│   │   ├── commands.js       # Custom helper commands
+│   │   └── e2e.js           # Global configuration
+│   └── downloads/        # Test artifacts
+├── cypress.config.js     # Cypress configuration
+└── package.json          # Dependencies</code></pre>
+            </div>
+        </section>
+
+        <section id="visual-evidence">
+            <h2>Visual Evidence</h2>
+            <p class="subtitle">Test execution examples showcasing Cypress command demonstrations and test results.</p>
+            <div class="screenshots">
+                <div class="screenshot-item">
+                    <img src="assets/example1.png" alt="Cypress Commands Example">
+                    <p class="screenshot-caption">Commands Example Test Suite</p>
+                </div>
+                <div class="screenshot-item">
+                    <img src="assets/example2.png" alt="Cypress Assertions Example">
+                    <p class="screenshot-caption">Assertions and Test Results</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="demo-video">
+            <h2>Test Run Clip</h2>
+            <p class="subtitle">Recorded clip captured during test execution</p>
+            <div class="video-container">
+                <video controls>
+                    <source src="assets/demo-video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
+        <section id="run-locally">
+            <h2>Run Locally</h2>
+            <pre><code>git clone https://github.com/mikeanderson12/cypress-saucelabs.git
+cd cypress-saucelabs
+npm install
+npx cypress open        # Interactive mode with Cypress Test Runner
+npx cypress run         # Headless mode for CI/CD</code></pre>
+        </section>
+
+        <footer>
+            <p>Independent educational portfolio project. Not affiliated with, endorsed by, or sponsored by Cypress.io or Sauce Labs.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for enlarged images -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Get modal elements
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.querySelector('.modal-close');
+
+        // Add click event to all screenshot images
+        document.querySelectorAll('.screenshot-item img').forEach(img => {
+            img.addEventListener('click', function() {
+                modal.style.display = 'block';
+                modalImg.src = this.src;
+            });
+        });
+
+        // Close modal when clicking the X
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside the image
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.style.display === 'block') {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
